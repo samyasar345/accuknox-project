@@ -1,0 +1,40 @@
+# In-cluster Fluent Bit receiver. Accepts the Windows Security events relayed by the
+# Ubuntu host's Fluent Bit and makes them available to the AccuKnox agents.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fb-receiver
+  namespace: agents
+  labels:
+    app: fb-receiver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fb-receiver
+  template:
+    metadata:
+      labels:
+        app: fb-receiver
+    spec:
+      containers:
+        - name: fb-receiver
+          image: fluent/fluent-bit:2.0
+          ports:
+            - containerPort: 24224
+          command: ["/fluent-bit/bin/fluent-bit"]
+          args: ["-i", "forward", "-o", "stdout", "-f", "1"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fb-receiver
+  namespace: agents
+spec:
+  selector:
+    app: fb-receiver
+  ports:
+    - name: forward
+      port: 24224
+      targetPort: 24224
+      protocol: TCP

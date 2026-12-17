@@ -1,0 +1,19 @@
+# Policy 2: block curl and wget inside the lab workload (simulated exfiltration / tool download).
+# Test:   kubectl exec -n lab deploy/ubuntu -- curl google.com   -> Permission denied
+# Alert:  KubeArmor logs + AccuKnox "Runtime -> Process Violations"
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: ksp-deny-curl-path
+  namespace: lab
+spec:
+  severity: 4
+  message: "Attempted to run curl/wget"
+  selector:
+    matchLabels:
+      app: ubuntu
+  process:
+    matchPaths:
+      - path: /usr/bin/curl
+      - path: /usr/bin/wget
+  action: Block

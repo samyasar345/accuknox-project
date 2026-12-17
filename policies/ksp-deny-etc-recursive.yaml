@@ -1,0 +1,19 @@
+# Policy 1: block reads anywhere under /etc for the lab workload.
+# Test:   kubectl exec -n lab deploy/ubuntu -- cat /etc/shadow   -> Permission denied
+# Alert:  KubeArmor logs + AccuKnox "Runtime -> File Violations"
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: ksp-deny-etc-recursive
+  namespace: lab
+spec:
+  severity: 5
+  message: "Unauthorized read in /etc directory detected"
+  selector:
+    matchLabels:
+      app: ubuntu
+  file:
+    matchDirectories:
+      - dir: /etc/
+        recursive: true
+  action: Block
