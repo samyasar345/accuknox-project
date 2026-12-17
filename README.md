@@ -146,3 +146,7 @@ docs/          Final report (PDF), presentation, test matrix, screenshots
 
 Himel Banik, Md Samin Yasar, Moinul Hasan, Thilina Sanka Marasinghe, Arijit Chakma.
 Academic supervisor: Dr Ahmed Ibrahim (ECU). Course coordinator: Dr Jumana Abu-Khalaf. Industry supervisor: Dr Junaid Chaudhury (PTA).
+
+## License
+
+The code and configuration in `policies/`, `k8s/`, `fluent-bit/` and `setup/` are released under the [MIT License](LICENSE). Everything in `docs/` (the report, presentation, test matrix and screenshots) belongs to the project team, all rights reserved.
