@@ -1,6 +1,6 @@
 # AccuKnox Runtime Security PoC: Kubernetes + Windows AD
 
-> I built a hybrid Windows AD + Kubernetes lab and used it to test AccuKnox/KubeArmor runtime enforcement for Western Australia's **Public Transport Authority (PTA)**. I owned the Linux and Kubernetes side, the agent onboarding, and the cross-platform log pipeline.
+> Our five-person team built a hybrid Windows AD + Kubernetes lab and used it to test AccuKnox/KubeArmor runtime enforcement for Western Australia's **Public Transport Authority (PTA)**. I owned the Linux and Kubernetes side, the agent onboarding, and the cross-platform log pipeline.
 >
 > **Stack:** Ubuntu 24.04 · MicroK8s · Helm · KubeArmor · AccuKnox (KSPM + runtime) · Fluent Bit · Windows Server 2025 / AD · Splunk
 
@@ -139,14 +139,17 @@ policies/      KubeArmor policies (file + process enforcement)
 k8s/           Test workload and in-cluster Fluent Bit receiver
 fluent-bit/    Windows collector and Ubuntu receiver configs
 setup/         Install scripts, verification, Windows AD runbook
-docs/          Final report (PDF), presentation, test matrix, screenshots
+docs/          Team deliverables: final report (PDF), presentation, test matrix, screenshots
 ```
 
 ## Team
+
+The report, presentation, test matrix and screenshots in `docs/` were produced by the whole team:
+
 
 Himel Banik, Md Samin Yasar, Moinul Hasan, Thilina Sanka Marasinghe, Arijit Chakma.
 Academic supervisor: Dr Ahmed Ibrahim (ECU). Course coordinator: Dr Jumana Abu-Khalaf. Industry supervisor: Dr Junaid Chaudhury (PTA).
 
 ## License
 
-The code and configuration in `policies/`, `k8s/`, `fluent-bit/` and `setup/` are released under the [MIT License](LICENSE). Everything in `docs/` (the report, presentation, test matrix and screenshots) belongs to the project team, all rights reserved.
+The code and configuration in `policies/`, `k8s/`, `fluent-bit/` and `setup/` are released under the [MIT License](LICENSE). Everything in `docs/` (the report, presentation, test matrix and screenshots) is the joint work of the project team listed above, all rights reserved.
